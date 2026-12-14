@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/FelipeFuhr/ffreis-workflows-go/compare/v1.8.0...v1.8.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **sonar:** give the self-hosted server its own token ([#123](https://github.com/FelipeFuhr/ffreis-workflows-go/issues/123)) ([b36266a](https://github.com/FelipeFuhr/ffreis-workflows-go/commit/b36266ad8f7815b54e91d8ae45306af41ee0a4bb))
+
 ## [1.8.0](https://github.com/FelipeFuhr/ffreis-workflows-go/compare/v1.7.0...v1.8.0) (2026-10-21)
 
 
