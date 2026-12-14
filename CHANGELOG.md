@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.2](https://github.com/FelipeFuhr/ffreis-workflows-go/compare/v1.8.1...v1.8.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **go-security:** bump govulncheck-go-version default to 1.26.12 ([#125](https://github.com/FelipeFuhr/ffreis-workflows-go/issues/125)) ([e560288](https://github.com/FelipeFuhr/ffreis-workflows-go/commit/e560288681f6750614d368494c4f0300ebc84316))
+
 ## [1.8.1](https://github.com/FelipeFuhr/ffreis-workflows-go/compare/v1.8.0...v1.8.1) (2026-12-14)
 
 
