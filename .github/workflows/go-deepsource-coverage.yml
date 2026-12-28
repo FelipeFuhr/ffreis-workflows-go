@@ -1,5 +1,25 @@
 name: Go DeepSource Coverage
 
+# Runs its own `go test ./... -coverprofile` rather than consuming a profile
+# go-coverage.yml (Codecov) or go-test.yml (race + artifact) already
+# produced. Unlike go-integration-coverage.yml — which MUST run
+# independently because it exercises a different build tag and therefore
+# different code paths than unit coverage — DeepSource's own upload action
+# (deepsourcelabs/test-coverage-action) needs nothing beyond a standard
+# `-covermode=atomic` go-cover profile: the same shape go-coverage.yml
+# already produces. A caller that wires BOTH this workflow and
+# go-coverage.yml for the same working-directory therefore does run
+# `go test ./...` twice for what is the same measurement surface, which
+# would be worth fixing (add an optional artifact-consuming input here,
+# mirroring go-test.yml's coverage-artifact-name output, with a fresh-run
+# fallback) if a real caller ever does that. As of this writing no repo in
+# the fleet wires this workflow live — DEEPSOURCE_DSN is `required: true` so
+# nothing enables it by accident, and the one attempt in the fleet's history
+# shipped with its own `name:` commented out and "DISABLED" in a header
+# comment. Don't read this workflow's presence in this repo's own `ci.yml`
+# self-test (rule 1: every go-*.yml must appear there) as evidence that any
+# real PR actually triple-runs `go test` — see AGENTS.md.
+
 on:
   workflow_call:
     inputs:
