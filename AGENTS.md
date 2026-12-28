@@ -173,6 +173,36 @@ container build, fuzzing, mutation testing, and OSV scanning.
     `in-diff: true` silently runs the ordinary non-diff path instead — don't
     mistake a green self-test run for proof this input works.
 
+13. **`ci.yml` wiring every `go-*.yml` workflow (rule 1) is a self-test
+    statement about THIS repo, not evidence of how a real caller wires its
+    own PRs.** Audited fleet-wide (grep every consumer repo's `uses:`
+    references, not just this repo's own `ci.yml`): `go-deepsource-
+    coverage.yml` has zero live callers — `DEEPSOURCE_DSN` is `required:
+    true` so nothing runs it by accident, and the one repo that tried it
+    shipped the workflow with its own `name:` commented out and "DISABLED"
+    in a header comment, in a now-archived repo. So "go-test.yml +
+    go-coverage.yml + go-deepsource-coverage.yml triple-run `go test` on
+    every PR" does not describe any real PR in the fleet today — at most a
+    real caller double-runs it (`go-test.yml`'s race+artifact job alongside
+    `go-coverage.yml`'s gated Codecov job), and that pair is NOT safe to
+    collapse: different flags (`-race` vs not), different cache semantics
+    (test-result cache vs forced `-count=1`), different consumers (artifact
+    vs Codecov gate). See the header comment in `go-deepsource-coverage.yml`
+    for what WOULD be worth fixing if a real caller ever wires it alongside
+    `go-coverage.yml`.
+
+    Separately, `go-cross-build-matrix.yml`'s default 6-job matrix (3 GOOS ×
+    2 GOARCH) is NOT scoped down for PRs in this repo's own `ci.yml` — that
+    is correct here: self-test's entire point is validating every
+    combination on every PR, and it runs on `ubuntu-latest` (free,
+    unlimited for a public repo), never the fleet's scarce self-hosted pool.
+    Real private callers that default to self-hosted already have the input
+    surface to scope it caller-side (`goos: ${{ github.event_name ==
+    'pull_request' && 'linux' || 'linux,darwin,windows' }}`; several fleet
+    repos already use exactly this) — repos that haven't adopted it yet are
+    a per-repo backport gap, not a defect in this workflow, and not
+    something to fix from here.
+
 ## Structure
 
 ```
