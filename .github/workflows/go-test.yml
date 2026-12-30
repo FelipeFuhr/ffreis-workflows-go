@@ -124,7 +124,10 @@ jobs:
     name: Test (race + coverage)
     runs-on: ${{ fromJson(inputs.runner) }}
     outputs:
-      artifact-name: ${{ inputs.coverage-artifact-name }}-${{ github.sha }}
+      # Bare, matching what the upload below publishes AND what go-sonar.yml's
+      # download expects. See the upload step for why the `-${{ github.sha }}`
+      # suffix was removed from both.
+      artifact-name: ${{ inputs.coverage-artifact-name }}
     defaults:
       run:
         working-directory: ${{ inputs.working-directory }}
@@ -224,7 +227,31 @@ jobs:
       - name: Upload coverage artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: ${{ inputs.coverage-artifact-name }}-${{ github.sha }}
+          # BARE name, deliberately. This used to publish
+          # `<name>-${{ github.sha }}` while go-sonar.yml:135 downloads the
+          # bare `${{ inputs.coverage-artifact-name }}`, so the two halves of
+          # the handoff disagreed by the suffix and `download-artifact`'s
+          # `name:` is an EXACT match, never a prefix.
+          #
+          # It stayed harmless only because nothing exercised the artifact path:
+          # neither real caller (ffreis-workflow-ai-standardizer/code-quality.yml,
+          # ffreis-browserprobe/sonar.yml) passes `coverage-artifact-name` at
+          # all, so go-sonar.yml's `if: ... != ''` gates its download off and the
+          # `== ''` branch regenerates coverage instead. The defect was latent,
+          # not absent — and because BOTH workflows name the input
+          # `coverage-artifact-name`, the obvious wiring (pass the same string to
+          # each) was the broken one.
+          #
+          # Fixed on the producer rather than the consumer because the suffix
+          # bought nothing: artifact names are scoped to a run, this job is not
+          # matrixed, so there is exactly one upload per run and no collision to
+          # avoid. Nothing consumed the suffixed name either — no caller threads
+          # the `coverage-artifact` output anywhere. Going bare makes BOTH
+          # readings correct: passing the literal to both halves now matches, and
+          # threading the output still matches because the output is bare too.
+          # It also agrees with rust-coverage.yml/rust-sonar.yml, which use the
+          # bare name on both sides.
+          name: ${{ inputs.coverage-artifact-name }}
           path: ${{ inputs.working-directory }}/coverage.out
           retention-days: 7
       - name: govulncheck
