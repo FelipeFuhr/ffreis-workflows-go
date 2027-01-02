@@ -64,6 +64,13 @@ jobs:
       - name: Run semgrep
         env:
           SEMGREP_CONFIG: ${{ inputs.config }}
+          # Forces protobuf's pure-Python implementation. Semgrep's own
+          # OpenTelemetry tracing import chain pulls in protobuf's upb C
+          # extension, which crashes ("TypeError: Metaclasses with custom
+          # tp_new are not supported") on runners where python3 resolves to
+          # 3.14 — before any scanning happens. Pure-Python protobuf avoids
+          # the broken extension entirely.
+          PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION: python
         run: |
           set -euo pipefail
           export PATH="$HOME/.local/bin:$PATH"
