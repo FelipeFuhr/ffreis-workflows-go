@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.8.2](https://github.com/FelipeFuhr/ffreis-workflows-go/compare/v1.8.1...v1.8.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **ci:** force pure-Python protobuf in Semgrep SAST step ([#131](https://github.com/FelipeFuhr/ffreis-workflows-go/issues/131)) ([755fa70](https://github.com/FelipeFuhr/ffreis-workflows-go/commit/755fa70971672b7539f374bc2324f9ae424e5206))
+* **ci:** keep Trivy's DB cache out of the shared runner workspace ([#127](https://github.com/FelipeFuhr/ffreis-workflows-go/issues/127)) ([7e2992c](https://github.com/FelipeFuhr/ffreis-workflows-go/commit/7e2992c83e879b29b99549295101cf00f5a659bc))
+* **examples:** bump examples/hello's Go base image to clear a stdlib CVE ([#129](https://github.com/FelipeFuhr/ffreis-workflows-go/issues/129)) ([298a8cf](https://github.com/FelipeFuhr/ffreis-workflows-go/commit/298a8cfe739ab9777e2423f625930471fcc79c28))
+* **go-security:** bump govulncheck-go-version default to 1.26.12 ([#125](https://github.com/FelipeFuhr/ffreis-workflows-go/issues/125)) ([e560288](https://github.com/FelipeFuhr/ffreis-workflows-go/commit/e560288681f6750614d368494c4f0300ebc84316))
+* **test:** publish the coverage artifact under the name go-sonar.yml downloads ([#130](https://github.com/FelipeFuhr/ffreis-workflows-go/issues/130)) ([6df1458](https://github.com/FelipeFuhr/ffreis-workflows-go/commit/6df1458bd6f8d4e853e876e4548319c83942be82))
+
 ## [1.8.1](https://github.com/FelipeFuhr/ffreis-workflows-go/compare/v1.8.0...v1.8.1) (2026-12-14)
 
 
